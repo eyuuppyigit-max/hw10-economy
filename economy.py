@@ -10,3 +10,11 @@ counts = Counter(item["category"] for item in items)
 print("1. Top 5 Categories:")
 for category, count in counts.most_common(5):
     print(f"   {category}: {count}")
+
+# 2. Most expensive: Top 5 items with highest buy price (skip NA)
+buyable = [item for item in items if item["buy"] != "NA"]
+buyable.sort(key=lambda x: int(x["buy"]), reverse=True)
+print("\n2. Top 5 Most Expensive (by buy price):")
+for item in buyable[:5]:
+    price = int(item["buy"])
+    print(f"   {item['name']}: {price:,}")
