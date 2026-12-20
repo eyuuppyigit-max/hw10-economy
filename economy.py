@@ -46,3 +46,8 @@ for item in sample:
     print(f"   {item['name']}: sell={sell_p:,}, buy={buy_p:,}, ratio={ratio:.2f} (25%)")
 print("   Finding: Sell price is always 25% of buy price (buy = 4 * sell).")
 print("   Why: Prevents infinite money exploits from buying and reselling.")
+
+# 5. Your question: How many items cannot be bought (buy == NA)?
+not_buyable = [item for item in items if item["buy"] == "NA"]
+print("\n5. My Question: How many items cannot be bought?")
+print(f"   {len(not_buyable)} out of {len(items)} items cannot be bought (buy = NA).")
