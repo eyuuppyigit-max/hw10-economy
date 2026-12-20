@@ -18,3 +18,19 @@ print("\n2. Top 5 Most Expensive (by buy price):")
 for item in buyable[:5]:
     price = int(item["buy"])
     print(f"   {item['name']}: {price:,}")
+
+# 3. Average sell per category (highest and lowest)
+from collections import defaultdict
+
+sell_by_cat = defaultdict(list)
+for item in items:
+    if item["sell"] != "NA":
+        sell_by_cat[item["category"]].append(int(item["sell"]))
+
+avg_sells = {cat: sum(vals) / len(vals) for cat, vals in sell_by_cat.items()}
+highest_cat = max(avg_sells.items(), key=lambda x: x[1])
+lowest_cat = min(avg_sells.items(), key=lambda x: x[1])
+
+print("\n3. Average Sell Price per Category:")
+print(f"   Highest: {highest_cat[0]} ({highest_cat[1]:,.2f})")
+print(f"   Lowest:  {lowest_cat[0]} ({lowest_cat[1]:,.2f})")
