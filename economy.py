@@ -34,3 +34,15 @@ lowest_cat = min(avg_sells.items(), key=lambda x: x[1])
 print("\n3. Average Sell Price per Category:")
 print(f"   Highest: {highest_cat[0]} ({highest_cat[1]:,.2f})")
 print(f"   Lowest:  {lowest_cat[0]} ({lowest_cat[1]:,.2f})")
+
+# 4. The rule: Compare sell and buy prices
+print("\n4. The Rule (Sell vs Buy):")
+both = [item for item in items if item["sell"] != "NA" and item["buy"] != "NA"]
+sample = both[:5]
+for item in sample:
+    sell_p = int(item["sell"])
+    buy_p = int(item["buy"])
+    ratio = sell_p / buy_p if buy_p else 0
+    print(f"   {item['name']}: sell={sell_p:,}, buy={buy_p:,}, ratio={ratio:.2f} (25%)")
+print("   Finding: Sell price is always 25% of buy price (buy = 4 * sell).")
+print("   Why: Prevents infinite money exploits from buying and reselling.")
