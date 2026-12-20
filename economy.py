@@ -51,3 +51,17 @@ print("   Why: Prevents infinite money exploits from buying and reselling.")
 not_buyable = [item for item in items if item["buy"] == "NA"]
 print("\n5. My Question: How many items cannot be bought?")
 print(f"   {len(not_buyable)} out of {len(items)} items cannot be bought (buy = NA).")
+
+# 6. Report: Clean summary screen
+print("\n" + "=" * 45)
+print("       ACNH GAME ECONOMY REPORT")
+print("=" * 45)
+print(f"Total items analyzed : {len(items):,}")
+print(f"Total categories     : {len(counts)}")
+print(f"Top category         : {counts.most_common(1)[0][0]} ({counts.most_common(1)[0][1]:,} items)")
+print(f"Most expensive item  : {buyable[0]['name']} ({int(buyable[0]['buy']):,})")
+print(f"Highest avg sell cat : {highest_cat[0]} ({highest_cat[1]:,.2f})")
+print(f"Lowest avg sell cat  : {lowest_cat[0]} ({lowest_cat[1]:,.2f})")
+print(f"Pricing rule         : sell = 25% of buy")
+print(f"Non-buyable items    : {len(not_buyable):,}")
+print("=" * 45)
